@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:demo;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  thymeleaf:
+    cache: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+
+security:
+  jwt:
+    secret: "dev-secret-change-this-please-32bytes-minimum"
+    issuer: "mvcdemo"
+    expirationMinutes: 120

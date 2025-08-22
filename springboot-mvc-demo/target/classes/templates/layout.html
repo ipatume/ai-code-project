@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${pageTitle} ?: 'MVC Demo'">MVC Demo</title>
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body class="grey lighten-5">
+  <nav>
+    <div class="nav-wrapper blue">
+      <a href="#" class="brand-logo" style="margin-left:16px;">MVCDemo</a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li sec:authorize="hasAuthority('DASHBOARD_VIEW')"><a th:href="@{/dashboard}">Dashboard</a></li>
+        <li sec:authorize="hasAuthority('TASK_READ')"><a th:href="@{/tasks}">Tasks</a></li>
+        <li sec:authorize="hasAuthority('USER_MANAGE')"><a th:href="@{/admin/users}">Users</a></li>
+        <li class="divider"></li>
+        <li th:if="${auth != null}"><form th:action="@{/auth/logout}" method="post"><button class="btn-flat white-text" style="margin-right:16px;">Logout</button></form></li>
+        <li th:if="${auth == null}"><a th:href="@{/login}">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top:20px;">
+    <div th:insert="~{::body}"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

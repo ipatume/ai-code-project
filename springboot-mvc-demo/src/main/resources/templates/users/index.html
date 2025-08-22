@@ -1,0 +1,36 @@
+<div xmlns:th="http://www.thymeleaf.org" th:with="pageTitle='Users'">
+  <div class="row">
+    <div class="col s12">
+      <a class="btn blue" th:href="@{/admin/users/new}">+ New User</a>
+    </div>
+    <div class="col s12">
+      <table class="striped">
+        <thead>
+        <tr>
+          <th>#</th><th>Username</th><th>Email</th><th>Role</th><th>Enabled</th><th>Locked</th><th>Fails</th><th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u,iter : ${users}">
+          <td th:text="${iter.index+1}">1</td>
+          <td th:text="${u.username}">uname</td>
+          <td th:text="${u.email}">email</td>
+          <td th:text="${u.role}">USER</td>
+          <td th:text="${u.enabled}">true</td>
+          <td th:text="${u.locked}">false</td>
+          <td th:text="${u.failedLoginCount}">0</td>
+          <td>
+            <a class="btn-small" th:href="@{'/admin/users/' + ${u.id} + '/edit'}">Edit</a>
+            <form th:action="@{'/admin/users/' + ${u.id} + '/delete'}" method="post" style="display:inline">
+              <button class="btn-small red" type="submit" onclick="return confirm('Delete user?')">Delete</button>
+            </form>
+            <form th:if="${u.locked}" th:action="@{'/admin/users/' + ${u.id} + '/unlock'}" method="post" style="display:inline">
+              <button class="btn-small orange" type="submit">Unlock</button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

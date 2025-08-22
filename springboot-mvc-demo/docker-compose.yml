@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mvcdemo-mysql
+    environment:
+      MYSQL_DATABASE: mvcdemo
+      MYSQL_USER: mvcdemo
+      MYSQL_PASSWORD: mvcdemo
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Bangkok
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    container_name: mvcdemo-app
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: mvcdemo
+      DB_USER: mvcdemo
+      DB_PASS: mvcdemo
+      TZ: Asia/Bangkok
+      # (Optional) override JWT secret in production:
+      # security.jwt.secret: "please-change-in-prod"
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
